@@ -1,0 +1,65 @@
+/* One section per scroll. The browser's own scroll snapping does the work,
+   so wheel, trackpad, touch and keyboard all behave normally. */
+html { scroll-snap-type: y proximity; }
+main > section { scroll-snap-align: start; }
+.rail { display: none; }
+
+/* Large screens: every section is exactly one screen. */
+@media (min-width: 900px) and (min-height: 560px) {
+  html.js { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
+  .js main > section { height: 100svh; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding-top: 92px; padding-bottom: 24px; overflow: hidden; scroll-snap-stop: always; }
+  .js .fit { width: 100%; flex: none; }
+  /* too much content to stay readable at one screen: let this one scroll */
+  .js main > section.tall { height: auto; min-height: 100svh; }
+  .js footer { scroll-snap-align: end; }
+
+  /* the ticker shares the first screen */
+  .js main > .hero { height: calc(100svh - var(--ticker, 64px)); }
+  .js .hero .fit { display: flex; flex-direction: column; align-items: center; }
+  .js .hero h1 { font-size: clamp(2.4rem, min(5.4vw, 8.6vh), 5.4rem); margin: 2vh 0; }
+  .js .hero .note { margin: 1.4vh 0 2vh; }
+  .js .hero .btn.big { padding-block: .8rem; }
+  .js .hero .stats { margin-top: 3vh; }
+  .js .hero .stats li { padding-block: .7rem; }
+  .js .hero .stats strong { font-size: 2.1rem; }
+
+  .js .head { margin-bottom: clamp(1.2rem, 3.5vh, 3rem); }
+  .js .head h2 { font-size: clamp(2.2rem, min(5vw, 8vh), 5rem); }
+  .js .head p { margin-top: .6rem; }
+
+  .js .reels { padding: 0 0 1rem; }
+  .js .reel { padding: 8px 0; }
+  .js .shot { width: clamp(240px, 36vh, 470px); }
+  .js .ventures { margin-top: .6rem; }
+  .js .ventures .card { padding: 1rem 1.3rem; font-size: .85rem; line-height: 1.5; }
+  .js .ventures .role { margin: .2rem 0 .3rem; }
+  .js .ventures .btn { margin-top: .7rem; padding-block: .45rem; }
+
+  .js .flips { gap: 1.4rem; width: 100%; }
+  .js .face { padding: .9rem 1rem; gap: .35rem; line-height: 1.45; font-size: .85rem; }
+  .js .face img { width: auto; height: clamp(80px, 15vh, 190px); }
+  .js .face strong { font-size: 1.3rem; }
+  .js .rear li { padding: .45rem 0; }
+  .js .rear ul { margin: .4rem 0; }
+
+  .js .versus li { padding: .55rem 0; }
+  .js .steps { gap: .8rem; }
+  .js .steps button { padding: .8rem 1.2rem; }
+
+  .js .jobs { grid-template-columns: repeat(4, 1fr); gap: 1.2rem; max-width: 1240px; width: 100%; }
+  .js .jobs .card { padding: 1rem; font-size: .8rem; line-height: 1.5; }
+  .js .jobs h3 { font-size: 1.15rem; }
+  .js .jobs time { margin-bottom: .5rem; font-size: .66rem; }
+  .js .jobs .role { margin: .3rem 0 .4rem; font-size: .72rem; }
+  .js .sheet li { padding: .4rem 0; }
+
+  /* dots to jump between sections */
+  .js .rail { position: fixed; z-index: 25; right: 14px; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 5px; background: var(--cream); border: var(--line); border-radius: 99px; box-shadow: 4px 4px 0 var(--ink); }
+  .rail button { position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
+  .rail .dot::before { content: ""; width: 10px; height: 10px; border: 2px solid var(--ink); border-radius: 50%; transition: height .2s, background-color .2s; }
+  .rail .dot[aria-current]::before { height: 20px; border-radius: 9px; background: var(--orange); }
+  .rail .dot span { position: absolute; right: 36px; padding: .15rem .6rem; background: var(--ink); color: var(--cream); border-radius: 6px; font: 700 .75rem var(--mono); text-transform: uppercase; white-space: nowrap; opacity: 0; pointer-events: none; }
+  .rail .dot:hover span, .rail .dot:focus-visible span { opacity: 1; }
+  .rail .arrow { font: 700 1rem var(--head); }
+  .rail .arrow:disabled { opacity: .25; cursor: default; }
+}
