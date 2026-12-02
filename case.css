@@ -107,3 +107,15 @@ h1 { text-shadow: 4px 4px 0 var(--ink); }
 @media (max-width: 1000px) { .steps-grid.plain { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .steps-grid.plain, .gallery { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .status i { animation: none; } }
+
+/* ranking proof: screenshots of the blog on Google */
+.yellow { background: var(--yellow); color: var(--ink); }
+.rankproof .head { max-width: 760px; }
+.rank-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-bottom: 2rem; }
+.rank-facts li { padding: 1rem 1.2rem; background: var(--cream); border: var(--line); border-radius: 12px; box-shadow: 5px 5px 0 var(--ink); }
+.rank-facts small { display: block; font-size: .68rem; font-weight: 700; text-transform: uppercase; opacity: .7; }
+.rank-facts b { font: 700 1.1rem/1.25 var(--head); }
+.rank-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem; align-items: start; }
+.rank-note { max-width: 70ch; margin: 1.8rem auto 0; text-align: center; font-size: .85rem; font-weight: 500; }
+.rank-note a { font-weight: 700; text-underline-offset: 4px; }
+@media (max-width: 900px) { .rank-facts, .rank-shots { grid-template-columns: 1fr; } }
