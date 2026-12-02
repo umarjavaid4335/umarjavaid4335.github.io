@@ -63,3 +63,12 @@ main > section { scroll-snap-align: start; }
   .rail .arrow { font: 700 1rem var(--head); }
   .rail .arrow:disabled { opacity: .25; cursor: default; }
 }
+
+@media (min-width: 900px) and (min-height: 560px) {
+  .js .clients { gap: 1.6rem; }
+  .js .client { box-shadow: 6px 6px 0 var(--ink); }
+  .js .client .frame { aspect-ratio: 16 / 8.4; }
+  .js .client-body { padding: .8rem 1.1rem 1rem; gap: .2rem; }
+  .js .client-body strong { font-size: 1.55rem; }
+  .js .chips-line { margin: .3rem 0; }
+}

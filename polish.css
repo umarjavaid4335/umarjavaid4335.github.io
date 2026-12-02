@@ -1,0 +1,37 @@
+/* Shared finishing touches: page transitions, progress bar, cursor ring and the client cards. */
+@view-transition { navigation: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.progress { position: fixed; z-index: 60; inset: 0 0 auto 0; height: 5px; background: var(--ink); transform-origin: left; transform: scaleX(var(--p, 0)); pointer-events: none; }
+.progress::after { content: ""; position: absolute; inset: 0; background: var(--yellow); transform: translateY(-50%) scaleY(.0); }
+
+.ring { position: fixed; z-index: 70; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 3px solid var(--ink); border-radius: 50%; pointer-events: none; opacity: 0; transition: width .2s, height .2s, margin .2s, background-color .2s, opacity .2s; mix-blend-mode: normal; }
+.ring.on { opacity: .85; }
+.ring.big { width: 62px; height: 62px; margin: -31px 0 0 -31px; background: rgb(255 201 40 / .45); }
+.ring.press { width: 22px; height: 22px; margin: -11px 0 0 -11px; background: var(--ink); }
+@media (pointer: coarse), (prefers-reduced-motion: reduce) { .ring { display: none; } }
+
+/* client cards: a website window, the headline numbers and a link to the case study */
+.clients { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; max-width: 1180px; margin: 0 auto; width: 100%; }
+.clients.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 940px; }
+.client { --accent: var(--blue); display: flex; flex-direction: column; background: var(--white); color: var(--ink); border: var(--line); border-radius: 18px; box-shadow: 8px 8px 0 var(--ink); text-decoration: none; overflow: hidden; transition: transform .18s ease-out, box-shadow .2s; }
+.client:hover, .client:focus-visible { box-shadow: 13px 13px 0 var(--accent); }
+.frame { display: block; position: relative; overflow: hidden; border-bottom: var(--line); background: var(--ink); aspect-ratio: 16 / 10; }
+.frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .5s cubic-bezier(.2, .8, .2, 1); }
+.client:hover .frame img { scale: 1.06; }
+.dots { position: absolute; z-index: 1; inset: 0 0 auto 0; display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; background: var(--cream); border-bottom: 2px solid var(--ink); }
+.dots i { width: 9px; height: 9px; border: 2px solid var(--ink); border-radius: 50%; }
+.dots i:nth-child(1) { background: var(--orange); } .dots i:nth-child(2) { background: var(--yellow); } .dots i:nth-child(3) { background: #3ab86a; }
+.dots em { margin-left: 8px; font: 500 .7rem var(--mono); font-style: normal; }
+.frame img { padding-top: 26px; background: var(--ink); }
+.client-body { display: flex; flex-direction: column; gap: .35rem; padding: 1.1rem 1.3rem 1.3rem; border-top: 0; }
+.client-body small { font-weight: 700; text-transform: uppercase; font-size: .7rem; color: var(--soft, #5b4a3f); }
+.client-body strong { font: 700 1.9rem/1 var(--head); text-transform: uppercase; letter-spacing: -.02em; }
+.chips-line { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 .3rem; }
+.chips-line span { padding: .3rem .7rem; background: var(--accent); color: #fff; border: 2px solid var(--ink); border-radius: 99px; font-size: .78rem; }
+.chips-line b { font: 700 1.05rem var(--head); }
+.client em { display: inline-flex; align-items: center; gap: .4rem; margin-top: auto; padding-top: .5rem; font: 700 .8rem var(--mono); font-style: normal; text-transform: uppercase; }
+.client em svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; transition: translate .2s; }
+.client:hover em svg { translate: 3px -3px; }
+.btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; }
+@media (max-width: 900px) { .clients, .clients.two { grid-template-columns: 1fr; max-width: 520px; } }
