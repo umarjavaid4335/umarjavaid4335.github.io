@@ -86,38 +86,11 @@ if (!still.matches) $$(".tilt").forEach((card) => {
   card.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
     const b = card.getBoundingClientRect();
-    card.style.setProperty("--ry", `${((e.clientX - b.left) / b.width - .5) * 16}deg`);
-    card.style.setProperty("--rx", `${(.5 - (e.clientY - b.top) / b.height) * 14}deg`);
+    card.style.setProperty("--ry", `${((e.clientX - b.left) / b.width - .5) * 7}deg`);
+    card.style.setProperty("--rx", `${(.5 - (e.clientY - b.top) / b.height) * 6}deg`);
   });
   card.addEventListener("pointerleave", () => { card.style.removeProperty("--rx"); card.style.removeProperty("--ry"); });
 });
-
-// ---- flip cards ----
-$$(".flip").forEach((card) => card.addEventListener("click", () => card.setAttribute("aria-pressed", String(card.getAttribute("aria-pressed") !== "true"))));
-
-// ---- playbook: "Your business" climbs the board ----
-const rows = $$("#ranks li");
-const steps = $$(".steps button");
-const POSITIONS = [5, 3, 1, 0];
-let step = 0, touched = false;
-function setStep(n) {
-  step = n;
-  const mine = POSITIONS[n];
-  let slot = 0;
-  rows.slice(0, -1).forEach((row) => {
-    if (slot === mine) slot++;
-    row.style.setProperty("--slot", slot++);
-  });
-  rows.at(-1).style.setProperty("--slot", mine);
-  rows.at(-1).dataset.rank = mine + 1;
-  steps.forEach((b, i) => b.setAttribute("aria-pressed", String(i === n)));
-}
-setStep(0);
-steps.forEach((b, i) => b.addEventListener("click", () => { touched = true; setStep(i); }));
-let boardSeen = false;
-new IntersectionObserver(([entry]) => (boardSeen = entry.isIntersecting), { threshold: .4 }).observe($(".board"));
-// plays by itself until the visitor picks a step
-if (!still.matches) setInterval(() => { if (boardSeen && !touched) setStep((step + 1) % 4); }, 1800);
 
 // ---- reveal on first sight ----
 const rise = new IntersectionObserver((seen) => seen.forEach((s) => {
@@ -127,7 +100,7 @@ const rise = new IntersectionObserver((seen) => seen.forEach((s) => {
   // hand the element back to its own hover transforms afterwards
   setTimeout(() => s.target.classList.remove("rise", "seen"), 900);
 }), { threshold: .12 });
-if (!still.matches) $$(".head, .flips > *, .versus > *, .jobs > *, .certs li, .sheet, .faq details, .ventures > *").forEach((el) => { el.classList.add("rise"); rise.observe(el); });
+if (!still.matches) $$(".head, .skill-grid > *, .jobs > *, .projects > *, .glance > *").forEach((el) => { el.classList.add("rise"); rise.observe(el); });
 
 // ---- navigation ----
 const menu = $(".menu"), links = $("#links");

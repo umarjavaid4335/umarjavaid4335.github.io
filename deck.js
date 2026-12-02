@@ -3,7 +3,7 @@
   const root = document.documentElement;
   const large = matchMedia("(min-width: 900px) and (min-height: 560px)");
   const sections = [...document.querySelectorAll("main > section")];
-  const NAMES = { top: "Home", results: "Results", work: "Work", services: "Services", compare: "Before and after", playbook: "Playbook", skills: "Skills", experience: "Experience", certificates: "Certificates", faq: "Questions", contact: "Contact" };
+  const NAMES = { top: "Home", results: "Results", experience: "Experience", skills: "Skills", projects: "Projects", contact: "Contact" };
 
   // wrap each section's content so it can be scaled as one block (the hero's 3D layers stay outside)
   const boxes = sections.map((section) => {
@@ -17,7 +17,7 @@
   const FLOOR = 0.62; // smaller than this is hard to read
   function fit() {
     const ticker = document.querySelector(".ticker");
-    root.style.setProperty("--ticker", `${ticker.offsetHeight}px`);
+    root.style.setProperty("--ticker", `${ticker ? ticker.offsetHeight : 0}px`);
     boxes.forEach((box, i) => {
       const section = sections[i];
       box.style.zoom = "";

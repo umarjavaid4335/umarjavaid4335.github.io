@@ -1,15 +1,9 @@
-/* Shared finishing touches: page transitions, progress bar, cursor ring and the client cards. */
+/* Shared finishing touches: page transitions, progress bar and the client cards. */
 @view-transition { navigation: auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .progress { position: fixed; z-index: 60; inset: 0 0 auto 0; height: 5px; background: var(--ink); transform-origin: left; transform: scaleX(var(--p, 0)); pointer-events: none; }
 .progress::after { content: ""; position: absolute; inset: 0; background: var(--yellow); transform: translateY(-50%) scaleY(.0); }
-
-.ring { position: fixed; z-index: 70; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 3px solid var(--ink); border-radius: 50%; pointer-events: none; opacity: 0; transition: width .2s, height .2s, margin .2s, background-color .2s, opacity .2s; mix-blend-mode: normal; }
-.ring.on { opacity: .85; }
-.ring.big { width: 62px; height: 62px; margin: -31px 0 0 -31px; background: rgb(255 201 40 / .45); }
-.ring.press { width: 22px; height: 22px; margin: -11px 0 0 -11px; background: var(--ink); }
-@media (pointer: coarse), (prefers-reduced-motion: reduce) { .ring { display: none; } }
 
 /* client cards: a website window, the headline numbers and a link to the case study */
 .clients { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; max-width: 1180px; margin: 0 auto; width: 100%; }

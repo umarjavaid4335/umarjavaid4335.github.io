@@ -17,8 +17,8 @@
     card.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
       const b = card.getBoundingClientRect();
-      card.style.setProperty("--ry", `${((e.clientX - b.left) / b.width - .5) * 14}deg`);
-      card.style.setProperty("--rx", `${(.5 - (e.clientY - b.top) / b.height) * 12}deg`);
+      card.style.setProperty("--ry", `${((e.clientX - b.left) / b.width - .5) * 7}deg`);
+      card.style.setProperty("--rx", `${(.5 - (e.clientY - b.top) / b.height) * 5}deg`);
     });
     card.addEventListener("pointerleave", () => { card.style.removeProperty("--rx"); card.style.removeProperty("--ry"); });
   });

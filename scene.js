@@ -124,9 +124,9 @@ const scene = stage();
 const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
 camera.position.z = 20;
 // x, y: position as a share of half the screen; s: size
-const WIDE = [["magnifier", -0.84, 0.46, 1.15], ["pin", 0.83, 0.5, 1.15], ["chart", -0.8, -0.2, 0.95], ["phone", 0.84, -0.12, 0.95], ["megaphone", -0.6, 0.08, 0.7], ["star", 0.7, 0.1, 0.65], ["link", 0.66, -0.55, 0.7], ["page", -0.62, -0.62, 0.65]];
+const WIDE = [["magnifier", -0.84, 0.46, 1.15], ["pin", 0.83, 0.5, 1.15], ["chart", -0.82, -0.18, 0.95], ["page", 0.84, -0.1, 0.9], ["link", 0.66, -0.58, 0.7]];
 // on phones the second number is pixels from the top, so the objects sit clear of the text
-const NARROW = [["magnifier", -0.62, 150, 0.55], ["pin", 0.64, 148, 0.58], ["star", 0.02, 140, 0.36]];
+const NARROW = [["magnifier", -0.62, 150, 0.55], ["pin", 0.64, 148, 0.58], ["chart", 0.02, 140, 0.4]];
 let toys = [];
 let narrow;
 let born = performance.now();
