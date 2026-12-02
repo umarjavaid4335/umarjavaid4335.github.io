@@ -63,3 +63,30 @@
   .skill, .skill.edu, .skill.certs-card { grid-column: auto; }
   .projects { grid-template-columns: 1fr; }
 }
+
+/* projects and ventures: three client cards over two wider venture cards */
+.clients.six { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 1180px; gap: 1.6rem; }
+.clients.six .client { grid-column: span 2; }
+.venture { grid-column: span 3; display: grid; grid-template-columns: .9fr 1.1fr; background: var(--white); color: var(--ink); border: var(--line); border-radius: 18px; box-shadow: 8px 8px 0 var(--orange); overflow: hidden; }
+.venture .frame { height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: var(--line); }
+.venture > div { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; padding: 1.1rem 1.3rem; }
+.venture small { font-weight: 700; text-transform: uppercase; font-size: .7rem; color: var(--blue); }
+.venture h3 { font-size: 1.55rem; text-transform: uppercase; }
+.venture .org { margin: 0; color: var(--orange); font-weight: 700; text-transform: uppercase; font-size: .75rem; }
+.venture p { font-size: .82rem; line-height: 1.5; }
+.venture .btn { margin-top: .5rem; padding-block: .4rem; font-size: .8rem; }
+@media (min-width: 900px) and (min-height: 560px) {
+  .js .clients.six { gap: 1.2rem; }
+  .js .clients.six .client .frame { aspect-ratio: 16 / 6.2; }
+  .js .clients.six .client-body { padding: .6rem 1rem .8rem; }
+  .js .clients.six .client-body strong { font-size: 1.35rem; }
+  .js .venture .frame img { height: 100%; }
+  .js .venture > div { padding: .8rem 1.1rem; }
+  .js .venture p { font-size: .76rem; line-height: 1.4; }
+}
+@media (max-width: 899px) {
+  .clients.six { grid-template-columns: 1fr; max-width: 520px; }
+  .clients.six .client, .venture { grid-column: auto; }
+  .venture { grid-template-columns: 1fr; }
+  .venture .frame { aspect-ratio: 16 / 10; border-right: 0; border-bottom: var(--line); }
+}

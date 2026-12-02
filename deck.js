@@ -3,7 +3,7 @@
   const root = document.documentElement;
   const large = matchMedia("(min-width: 900px) and (min-height: 560px)");
   const sections = [...document.querySelectorAll("main > section")];
-  const NAMES = { top: "Home", results: "Results", experience: "Experience", skills: "Skills", projects: "Projects", contact: "Contact" };
+  const NAMES = { top: "Home", projects: "Projects and Ventures", experience: "Experience", skills: "Skills", contact: "Contact" };
 
   // wrap each section's content so it can be scaled as one block (the hero's 3D layers stay outside)
   const boxes = sections.map((section) => {
