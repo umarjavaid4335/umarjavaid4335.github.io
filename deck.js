@@ -4,6 +4,9 @@
   const large = matchMedia("(min-width: 900px) and (min-height: 560px)");
   const sections = [...document.querySelectorAll("main > section")];
   const NAMES = { top: "Home", projects: "Projects and Ventures", experience: "Experience", skills: "Skills", contact: "Contact" };
+  // case-study pages have no ids: name the dots by section class
+  const CLASS_NAMES = { "case-hero": "Overview", "wip-band": "Status", metrics: "Results", "client-about": "The client", strategy: "What I did", proof: "Proof", rankproof: "Rankings", outcome: "Outcome", more: "More projects" };
+  const nameOf = (s) => NAMES[s.id] || CLASS_NAMES[[...s.classList].find((c) => CLASS_NAMES[c])] || s.id;
 
   // wrap each section's content so it can be scaled as one block (the hero's 3D layers stay outside)
   const boxes = sections.map((section) => {
@@ -55,9 +58,9 @@
   let now = 0;
   const go = (i) => sections[Math.max(0, Math.min(sections.length - 1, i))].scrollIntoView({ block: "start" });
   const up = make("arrow", "Previous section", "↑", () => go(now - 1));
-  const dots = sections.map((s, i) => make("dot", NAMES[s.id] || s.id, `<span aria-hidden="true">${NAMES[s.id] || s.id}</span>`, () => go(i)));
+  const dots = sections.map((s, i) => make("dot", nameOf(s), `<span aria-hidden="true">${nameOf(s)}</span>`, () => go(i)));
   const down = make("arrow", "Next section", "↓", () => go(now + 1));
-  document.querySelector("#page").append(rail);
+  (document.querySelector("#page") || document.body).append(rail);
 
   function mark() {
     // the last section whose top has passed the middle of the screen
