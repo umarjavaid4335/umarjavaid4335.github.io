@@ -123,3 +123,30 @@ h1 { text-shadow: 4px 4px 0 var(--ink); }
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .6rem; margin-bottom: 1rem; font-size: .8rem; font-weight: 700; text-transform: uppercase; }
 .crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .crumbs [aria-current] { opacity: .8; }
+
+/* One screen per section on large screens: lay each section out to fit the height, instead of shrinking it */
+@media (min-width: 900px) and (min-height: 560px) {
+  .crumbs { margin-bottom: .3rem; }
+  .crumbs a { min-height: 32px; }
+  .js .case-hero { padding-top: 84px; }
+  .js .case-hero .wrapc { gap: clamp(1.5rem, 3vw, 3rem); }
+  .js .case-hero h1 { margin: .8rem 0; font-size: clamp(1.9rem, min(3.8vw, 6.4vh), 3.6rem); }
+  .js .case-hero .lead { font-size: .95rem; }
+  .js .case-hero .meta { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0; }
+  .js .case-hero .meta li { padding: .5rem .65rem; box-shadow: 3px 3px 0 var(--ink); }
+  .js .case-hero .meta b { font-size: .82rem; }
+  .js .big-frame { box-shadow: 10px 10px 0 var(--ink); }
+  .js .big-frame img { max-height: calc(100svh - 250px); object-fit: cover; object-position: top; }
+
+  /* screenshots and tables keep their whole picture but never taller than the screen allows */
+  .js .shotproof img, .js .rank-shots img { width: auto; max-width: 100%; max-height: calc(100svh - 330px); margin-inline: auto; }
+  .js .rank-shots { gap: 1.2rem; }
+  .js .rank-facts { margin-bottom: 1.2rem; gap: .8rem; }
+  .js .rank-facts li { padding: .6rem .9rem; }
+  .js .rank-note { margin-top: 1rem; }
+  .js .gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .js .gshot img { max-height: calc(100svh - 360px); object-fit: cover; object-position: top; }
+  .js .more .clients.two { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); max-width: 1180px; }
+  .js .stat { padding: 1.2rem 1.2rem; }
+  .js .stats-row { margin-bottom: 1.4rem; }
+}

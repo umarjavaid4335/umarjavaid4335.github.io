@@ -17,7 +17,7 @@
     return box;
   });
 
-  const FLOOR = 0.62; // smaller than this is hard to read
+  const FLOOR = document.querySelector(".case-hero") ? 0.88 : 0.62; // smaller than this is hard to read; case pages scroll instead
   function fit() {
     const ticker = document.querySelector(".ticker");
     root.style.setProperty("--ticker", `${ticker ? ticker.offsetHeight : 0}px`);
