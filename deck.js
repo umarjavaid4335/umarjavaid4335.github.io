@@ -17,7 +17,7 @@
     return box;
   });
 
-  const FLOOR = document.querySelector(".case-hero") ? 0.88 : 0.62; // smaller than this is hard to read; case pages scroll instead
+  const FLOOR = document.querySelector(".case-hero") ? 0.88 : 0.62; // smaller is hard to read: case pages scroll inside the screen instead
   function fit() {
     const ticker = document.querySelector(".ticker");
     root.style.setProperty("--ticker", `${ticker ? ticker.offsetHeight : 0}px`);
@@ -113,6 +113,8 @@
   addEventListener("resize", refit);
   addEventListener("load", refit);
   document.fonts.ready.then(refit);
+  // lazy images change a section's height when they arrive, so measure again
+  document.querySelectorAll("main img").forEach((img) => { if (!img.complete) img.addEventListener("load", refit); });
   document.querySelectorAll("details").forEach((d) => d.addEventListener("toggle", refit));
   fit();
   mark();
