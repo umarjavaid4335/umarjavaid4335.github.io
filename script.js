@@ -112,9 +112,27 @@ menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") 
 links.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 const spy = new IntersectionObserver((seen) => seen.filter((s) => s.isIntersecting).forEach((s) => {
-  $$("#links a").forEach((a) => a.toggleAttribute("aria-current", a.hash === `#${s.target.id}`));
+  $$("#links a").forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === `#${s.target.id}`));
 }), { rootMargin: "-45% 0px -50%" });
 $$("main section").forEach((s) => spy.observe(s));
+
+// ---- section links scroll without writing #fragments into the address bar ----
+const toSection = (id) => document.getElementById(id)?.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" });
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  const id = a && a.getAttribute("href").slice(1);
+  if (!id || id === "main" || !document.getElementById(id)) return;
+  e.preventDefault();
+  toSection(id);
+});
+// arriving from a case page (sessionStorage) or from an old #link: scroll there, then keep the URL clean
+let wanted = location.hash.slice(1);
+try { wanted = sessionStorage.getItem("goto") || wanted; sessionStorage.removeItem("goto"); } catch (e) {}
+if (wanted) {
+  history.replaceState(null, "", location.pathname + location.search);
+  // wait until deck.js has sized the sections, then jump (no animation on arrival)
+  addEventListener("load", () => setTimeout(() => document.getElementById(wanted)?.scrollIntoView({ block: "start" }), 150));
+}
 
 // ---- copy email ----
 $("#copy").addEventListener("click", async () => {

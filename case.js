@@ -12,6 +12,12 @@
   links.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
   addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
+  // links back to a home-page section keep the URL clean: the target is passed through sessionStorage
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-go]");
+    if (a) try { sessionStorage.setItem("goto", a.dataset.go); } catch (err) {}
+  });
+
   // tilt toward the pointer, as on the home page
   if (!still.matches) $$(".tilt").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
