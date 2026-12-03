@@ -156,3 +156,6 @@ h1 { text-shadow: 4px 4px 0 var(--ink); }
 @media (min-width: 900px) and (min-height: 560px) and (max-height: 680px) {
   .js .shotproof img { width: 100%; max-height: none; }
 }
+
+/* breadcrumbs are for phones; the nav already covers desktop */
+@media (min-width: 900px) { .crumbs { display: none; } }
