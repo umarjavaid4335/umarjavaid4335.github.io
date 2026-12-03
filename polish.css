@@ -29,3 +29,30 @@
 .client:hover em svg { translate: 3px -3px; }
 .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; }
 @media (max-width: 900px) { .clients, .clients.two { grid-template-columns: 1fr; max-width: 520px; } }
+
+/* ---- phones and small screens ---- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (max-width: 899px), (max-height: 559px) {
+  /* snapping on touch fights the finger and jumps on tall sections; scroll freely */
+  html, html.js { scroll-snap-type: none; }
+  main > section, footer { scroll-snap-align: none; scroll-snap-stop: normal; }
+  .tilt { transform: none; transition: none; }
+}
+@media (max-width: 620px) {
+  .nav { gap: .5rem; }
+  .menu { min-height: 44px; padding: .5rem .9rem; }
+  .js .nav nav a { display: block; padding: .8rem 1rem; font-size: .9rem; }
+  footer nav a, footer nav button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .4rem; font-size: .8rem; }
+  .results-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+  .results-table th, .results-table td { padding: .75rem .8rem; }
+}
+@media (max-width: 380px) {
+  .nav .btn, .nav > a.btn { padding-inline: .7rem; font-size: .8rem; }
+}
+@media (max-width: 620px) {
+  .stats span, .shot span, .face em, .jobs time, .board figcaption, .badge { font-size: .8rem; line-height: 1.5; }
+}
+@media (max-width: 899px) {
+  .glance span, .venture small, .venture .org, .vbody small, .client-body small, .vbody .state { font-size: .8rem; }
+  .js .venture p, .js .vbody .vtext { font-size: .9rem; }
+}
