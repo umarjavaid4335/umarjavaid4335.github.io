@@ -131,7 +131,12 @@ try { wanted = sessionStorage.getItem("goto") || wanted; sessionStorage.removeIt
 if (wanted) {
   history.replaceState(null, "", location.pathname + location.search);
   // wait until deck.js has sized the sections, then jump (no animation on arrival)
-  addEventListener("load", () => setTimeout(() => document.getElementById(wanted)?.scrollIntoView({ block: "start" }), 150));
+  // images and zoom still settle after load, so repeat the jump until the user scrolls
+  let moved = false;
+  ["wheel", "touchstart", "keydown"].forEach((t) => addEventListener(t, () => (moved = true), { once: true, passive: true }));
+  const target = document.getElementById(wanted);
+  const keep = setInterval(() => { if (!moved && target && Math.abs(target.getBoundingClientRect().top) > 2) target.scrollIntoView({ block: "start", behavior: "instant" }); }, 100);
+  setTimeout(() => clearInterval(keep), 3000);
 }
 
 // ---- copy email ----

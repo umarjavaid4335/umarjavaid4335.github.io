@@ -130,7 +130,6 @@ h1 { margin: 1.6rem 0; font-size: clamp(2.6rem, 6.4vw, 5.4rem); text-shadow: 5px
 .sheet li::before { content: counter(item, decimal-leading-zero); color: var(--orange); }
 .sheet li::after { content: ""; flex: 1; border-bottom: 2px dotted rgb(25 18 16 / .3); }
 
-.experience { padding-top: 0; }
 .jobs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; max-width: 1040px; margin: 0 auto; }
 .jobs time { display: inline-block; margin-bottom: .9rem; padding: .2rem .7rem; background: var(--ink); color: var(--cream); border-radius: 6px; font-size: .74rem; font-weight: 700; text-transform: uppercase; }
 .jobs .card { transition: translate .2s, box-shadow .2s; }

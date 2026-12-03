@@ -39,7 +39,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .tilt { transform: none; transition: none; }
 }
 @media (max-width: 620px) {
-  .nav { gap: .5rem; }
+  .nav { gap: .5rem; top: 8px; padding: .35rem .5rem; box-shadow: 3px 3px 0 var(--ink); }
+  .nav .logo b { width: 36px; height: 36px; }
   .menu { min-height: 44px; padding: .5rem .9rem; }
   .js .nav nav a { display: block; padding: .8rem 1rem; font-size: .9rem; }
   footer nav a, footer nav button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .4rem; font-size: .8rem; }
