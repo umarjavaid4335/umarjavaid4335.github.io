@@ -1,0 +1,21 @@
+# Umar Javaid
+
+> Umar Javaid is an SEO and digital marketing specialist in Lahore, Pakistan. He has a BBA in Digital Marketing from the University of Management and Technology (2026). He is Head of Digital Growth at DigiWicks, SEO Specialist at Influx.pk and founder of AnalytiqAI.
+
+This site is his portfolio: SEO case studies with Google Search Console figures, two ventures that are still being built, work experience, skills and contact details.
+
+## SEO case studies
+
+- [SEO Case Study: Electric Scooters in Pakistan](https://umarjavaid4335.github.io/case-studies/nexo-ev/): Nexo EV (electric vehicles, Pakistan). +119% impressions and +21% clicks, from Google Search Console.
+- [Travel SEO Case Study: Pakistan Travel Guide](https://umarjavaid4335.github.io/case-studies/third-escape/): Third Escape (travel guide, Pakistan). +175% clicks and +104% impressions, from Google Search Console.
+- [SEO Case Study: Game Development Studio](https://umarjavaid4335.github.io/case-studies/infinityup/): InfinityUp (game development, USA market). +125% impressions and +30% clicks, from Google Search Console.
+
+## Ventures (in progress)
+
+- [DigiWicks](https://umarjavaid4335.github.io/case-studies/digiwicks/): Building the digital presence of a Lahore marketing agency from the ground up. Still being built, no results yet.
+- [AnalytiqAI](https://umarjavaid4335.github.io/case-studies/analytiqai/): A no-code platform that turns data into predictions, with training that runs in the browser. Still being built, no results yet.
+
+## Contact
+
+- Email: umarjavaid4335@gmail.com
+- GitHub: https://github.com/umarjavaid4335

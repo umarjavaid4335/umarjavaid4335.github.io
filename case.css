@@ -119,3 +119,7 @@ h1 { text-shadow: 4px 4px 0 var(--ink); }
 .rank-note { max-width: 70ch; margin: 1.8rem auto 0; text-align: center; font-size: .85rem; font-weight: 500; }
 .rank-note a { font-weight: 700; text-underline-offset: 4px; }
 @media (max-width: 900px) { .rank-facts, .rank-shots { grid-template-columns: 1fr; } }
+
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .6rem; margin-bottom: 1rem; font-size: .8rem; font-weight: 700; text-transform: uppercase; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.crumbs [aria-current] { opacity: .8; }

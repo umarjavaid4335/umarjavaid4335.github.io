@@ -111,3 +111,6 @@ a.venture:hover .frame img { scale: 1.06; }
   .js .vbody .vtext { font-size: .76rem; line-height: 1.4; }
 }
 @media (prefers-reduced-motion: reduce) { .vbody .state::before { animation: none; } }
+
+/* the job title sits inside the H1 so the heading carries "SEO expert" and the name; it looks the same as before */
+.hero h1 .title { display: block; margin: .4rem 0 -.1rem; letter-spacing: 0; }
