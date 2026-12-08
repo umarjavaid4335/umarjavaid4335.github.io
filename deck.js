@@ -76,7 +76,12 @@
     mark();
     const box = sections[now].getBoundingClientRect();
     // inside a taller section, and past the last one, scroll normally
-    if (direction > 0 && ((sections[now].classList.contains("tall") && box.bottom > innerHeight + 2) || now === sections.length - 1)) return null;
+    if (direction > 0 && sections[now].classList.contains("tall") && box.bottom > innerHeight + 2) return null;
+    // below the last section only the footer is left: native snapping springs back to the section, so scroll to the end ourselves
+    if (direction > 0 && now === sections.length - 1) {
+      const end = root.scrollHeight - innerHeight;
+      return scrollY < end - 2 ? () => scrollTo({ top: end, behavior: "smooth" }) : null;
+    }
     if (direction < 0 && ((sections[now].classList.contains("tall") && box.top < -2) || (now === 0))) return null;
     // coming back up from the footer lands on the top of the current section first
     return () => go(direction < 0 && box.top < -2 ? now : now + direction);

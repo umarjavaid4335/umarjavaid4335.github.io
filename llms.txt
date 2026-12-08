@@ -6,9 +6,9 @@ This site is his portfolio: SEO case studies with Google Search Console figures,
 
 ## SEO case studies
 
-- [Electric Scooter SEO Case Study, Pakistan](https://umarjavaid4335.github.io/case-studies/nexo-ev/): Nexo EV (electric vehicles, Pakistan). +119% impressions and +21% clicks, from Google Search Console.
-- [Travel Website SEO Case Study, Pakistan](https://umarjavaid4335.github.io/case-studies/third-escape/): Third Escape (travel guide, Pakistan). +175% clicks and +104% impressions, from Google Search Console.
-- [Game Studio SEO Case Study, USA](https://umarjavaid4335.github.io/case-studies/infinityup/): InfinityUp (game development, USA market). +125% impressions and +30% clicks, from Google Search Console.
+- [SEO Case Study: +21% Clicks, Electric Scooters](https://umarjavaid4335.github.io/case-studies/nexo-ev/): Nexo EV (electric vehicles, Pakistan). +119% impressions and +21% clicks, from Google Search Console.
+- [Travel SEO Case Study: +175% Clicks](https://umarjavaid4335.github.io/case-studies/third-escape/): Third Escape (travel guide, Pakistan). +175% clicks and +104% impressions, from Google Search Console.
+- [SEO Case Study: Game Studio, +125% Impressions](https://umarjavaid4335.github.io/case-studies/infinityup/): InfinityUp (game development, USA market). +125% impressions and +30% clicks, from Google Search Console.
 
 ## Ventures (in progress)
 
