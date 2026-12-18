@@ -2,7 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-x7mg+oFGEwXVSYtZld4sn6jyVIbqhtbUxG07Ko+Ph7c=' 'sha256-zmeGj5w3r6KJi9Eg01ECoV7VGFkM60gB6Ecei4gpG3s=' 'sha256-LMRQHBdmpsf967ulA3yK5RgCPvlK95SIl24M+V9wplg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>
+(function () {
+  // Protection against copies and junk URLs: only the real host may run this page, it cannot be framed, and URLs with a query string or /index.html tell search engines not to index them.
+  var allowed = /^(umarjavaid4335\.github\.io|localhost|127\.0\.0\.1)$/;
+  if (!allowed.test(location.hostname)) { location.replace("https://umarjavaid4335.github.io" + location.pathname); return; }
+  try { if (top !== self) top.location = self.location; } catch (e) { document.documentElement.style.display = "none"; }
+  var clean = location.pathname.replace(/index\.html$/, "");
+  if (location.search || clean !== location.pathname) {
+    var m = document.createElement("meta"); m.name = "robots"; m.content = "noindex, follow"; document.head.appendChild(m);
+    history.replaceState(null, "", clean + location.hash);
+  }
+})();
+</script>
 <title>SEO Expert in Lahore, Pakistan | Umar Javaid</title>
 <meta name="description" content="Umar Javaid is an SEO expert and specialist in Lahore, Pakistan. See real SEO case studies with Google Search Console results, then get in touch.">
 <meta name="author" content="Umar Javaid">
@@ -34,11 +49,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=202612082256">
-<link rel="stylesheet" href="deck.css?v=202612082256">
-<link rel="stylesheet" href="polish.css?v=202612082256">
-<link rel="stylesheet" href="recruiter.css?v=202612082256">
-<link rel="stylesheet" href="premium.css?v=202612082256">
+<link rel="stylesheet" href="style.css?v=202612181612">
+<link rel="stylesheet" href="deck.css?v=202612181612">
+<link rel="stylesheet" href="polish.css?v=202612181612">
+<link rel="stylesheet" href="recruiter.css?v=202612181612">
+<link rel="stylesheet" href="premium.css?v=202612181612">
 <script>
   // decide before first paint so the page never flashes behind the intro
   try { if (!sessionStorage.getItem("introSeen") && !location.hash) document.documentElement.classList.add("intro-on"); }
@@ -144,9 +159,9 @@
   <small>© 2026 Umar Javaid</small>
 </footer>
 </div>
-<script src="script.js?v=202612082256"></script>
-<script src="deck.js?v=202612082256"></script>
-<script src="polish.js?v=202612082256"></script>
-<script type="module" src="scene.js?v=202612082256"></script>
+<script src="script.js?v=202612181612"></script>
+<script src="deck.js?v=202612181612"></script>
+<script src="polish.js?v=202612181612"></script>
+<script type="module" src="scene.js?v=202612181612"></script>
 </body>
 </html>
